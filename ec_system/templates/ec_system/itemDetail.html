@@ -34,14 +34,14 @@
             {% csrf_token %}
             <input type="hidden" name="item_id" value="{{ item.item_id }}">
             {% for field in form %}
-            {{ field.label}} {{ field }}
+            {{ field.label }} {{ field }}
             {% endfor %}
             <br>
             <input type="submit" value="ショッピングカートに入れる">
         </form>
 
         <br>
-        {% if user.is_authenticated %}
+        {% if login_user %}
             {# ログイン済み：商品検索画面へ #}
             <a href="{% url 'ec_system:index' %}">商品検索へ</a>
         {% else %}
